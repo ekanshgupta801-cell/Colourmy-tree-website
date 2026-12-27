@@ -1,4 +1,4 @@
-// 1. Replace with your own Firebase project configuration
+// 1. Firebase project configuration
 const firebaseConfig = {
   apiKey: "AIzaSyDjxfyVZEmQYCvaKPZ0X56aY0Lxnze153s",
   authDomain: "treechristmas.firebaseapp.com",
@@ -35,7 +35,7 @@ const closeButton = document.getElementById("closeButton");
 
 let selectedCoords = null;
 
-// 3. Toggle "placing mode" when clicking "leave me a gift!" or "cancel :["
+// 3. Toggle "placing mode" and "leave me a gift!" or "cancel "
 function setPlacingMode(isPlacing) {
     if (isPlacing) {
         tree.classList.add("placing");
@@ -70,14 +70,14 @@ tree.addEventListener("click", (e) => {
     writeBox.showModal();
 });
 
-// 5. Cancel inside the write dialog
+// 5. Canceller
 formCancel.addEventListener("click", () => {
     writeBox.close();
     form.reset();
     setPlacingMode(false);
 });
 
-// 6. Save gift to Firebase when the form is submitted
+// 6. Save gift to Firebase 
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!selectedCoords) return;
